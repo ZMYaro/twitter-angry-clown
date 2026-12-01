@@ -1,20 +1,13 @@
 {
-	"manifest_version": 2,
+	"manifest_version": 3,
 	
 	"name": "Angry Clown for Twitter",
 	"description": "\u201cCan I get an app that shows me a random picture of an angry clown whenever I try to open Twitter?\u201d",
-	"version": "1.0",
+	"version": "2.0",
 	
 	"icons": {
 		"128": "images/1f921_128.png"
 	},
-	
-	"permissions": [
-		"http://twitter.com/home",
-		"http://mobile.twitter.com/home",
-		"https://twitter.com/home",
-		"https://mobile.twitter.com/home"
-	],
 	
 	"content_scripts": [
 		{
@@ -22,7 +15,9 @@
 				"http://twitter.com/home",
 				"http://mobile.twitter.com/home",
 				"https://twitter.com/home",
-				"https://mobile.twitter.com/home"
+				"https://mobile.twitter.com/home",
+				"https://x.com/home",
+				"https://mobile.x.com/home"
 			],
 			"js": ["clown.js"],
 			"run_at": "document_idle"
@@ -30,7 +25,12 @@
 	],
 	
 	"web_accessible_resources": [
-		"*.jpg",
-		"*.png"
+		{
+			"resources": [
+				"*.jpg",
+				"*.png"
+			],
+			"matches": ["<all_urls>"]
+		}
 	]
 }
